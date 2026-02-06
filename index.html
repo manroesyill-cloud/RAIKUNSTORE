@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAIKUNSTORE | Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <style>
+        :root {
+            --pink-main: #fb6f92;
+            --pink-soft: #ffccd5;
+            --green-zea: #44ad83;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background-color: #f8f9fa; color: #333; overflow-x: hidden; }
+
+        /* --- ANIMASI KACANG --- */
+        .peanut-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+        .peanut { position: absolute; font-size: 20px; animation: fall linear infinite; opacity: 0.6; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.6; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+        /* --- ANIMASI FLOATING --- */
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 5%; background: white; border-bottom: 1px solid #eee;
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+        }
+        .nav-links a { font-size: 11px; font-weight: 700; color: #666; text-decoration: none; margin-left: 15px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--pink-main); }
+
+        /* --- HEADER --- */
+        .header-section {
+            background: linear-gradient(rgba(255,204,213,0.3), rgba(255,245,246,0.7)), url('https://files.catbox.moe/6lvnre.jpg');
+            background-size: cover; background-position: top center; 
+            height: 450px; position: relative; display: flex; align-items: center; padding: 0 8%; margin-top: 50px;
+        }
+        .header-content { position: relative; z-index: 2; width: 60%; }
+        .header-content h1 { font-size: 32px; font-weight: 800; color: #333; line-height: 1.2; }
+        
+        .profile-center { position: absolute; left: 50%; bottom: -45px; transform: translateX(-50%); z-index: 10; }
+        .profile-img-box { width: 100px; height: 100px; border-radius: 50%; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden; }
+        .profile-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- BOX BERGERAK (ZEA STYLE) --- */
+        .features-row { display: flex; justify-content: center; gap: 15px; padding: 80px 5% 20px; flex-wrap: wrap; }
+        .f-card { 
+            background: white; padding: 20px; border-radius: 20px; width: 140px; text-align: center; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); animation: floating 3s ease-in-out infinite;
+        }
+        .f-card i { color: var(--green-zea); font-size: 20px; margin-bottom: 8px; }
+        .f-card span { display: block; font-size: 11px; font-weight: 700; }
+
+        /* --- PRICELIST --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px 5% 50px; }
+        .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        
+        .p-card { 
+            background: white; border-radius: 30px; padding: 30px; border: 1px solid #f0f0f0; 
+            transition: 0.4s; position: relative; overflow: hidden;
+        }
+        .p-card:hover { transform: translateY(-10px); border-color: var(--pink-main); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .p-card.featured { border: 2px solid var(--green-zea); }
+        
+        .p-card h3 { font-size: 18px; font-weight: 800; }
+        .p-card .price { font-size: 35px; font-weight: 800; color: var(--pink-main); margin: 10px 0; }
+        .p-card.featured .price { color: var(--green-zea); }
+        
+        /* List Penjelasan yang Sempat Hilang */
+        .p-card ul { list-style: none; margin: 15px 0 25px; }
+        .p-card li { font-size: 12px; color: #666; margin-bottom: 10px; display: flex; align-items: center; }
+        .p-card li i { color: var(--green-zea); margin-right: 10px; font-size: 14px; }
+
+        .btn-buy { 
+            width: 100%; background: var(--pink-main); color: white; border: none; 
+            padding: 14px; border-radius: 50px; font-weight: 800; cursor: pointer; transition: 0.3s;
+        }
+        .btn-buy:hover { opacity: 0.8; transform: scale(0.98); }
+
+        /* --- QRIS SECTION --- */
+        .qris-section { 
+            background: var(--pink-soft); border-radius: 35px; padding: 40px; 
+            text-align: center; margin-top: 50px; border: 2px dashed var(--pink-main);
+        }
+        .qris-img { width: 250px; border-radius: 20px; border: 8px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin: 20px 0; }
+
+        /* --- MODAL --- */
+        #checkoutModal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 9999; }
+        .modal-content { background: white; padding: 35px; border-radius: 35px; width: 90%; max-width: 380px; text-align: center; }
+
+        @media (max-width: 768px) {
+            .header-content { width: 100%; text-align: center; }
+            .header-content h1 { font-size: 26px; }
+            .features-row { gap: 10px; }
+            .f-card { width: 30%; min-width: 100px; padding: 15px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="peanut-container" id="peanutContainer"></div>
+
+    <nav class="navbar">
+        <div style="font-weight: 800; color: var(--green-zea); font-size: 18px;">RAIKUNSTORE</div>
+        <div class="nav-links">
+            <a href="#">HOME</a>
+            <a href="#pricing">PRICELIST</a>
+            <a href="#donasi">INFO</a>
+        </div>
+    </nav>
+
+    <header class="header-section">
+        <div class="header-content" data-aos="fade-right">
+            <h1 style="background: rgba(255,255,255,0.5); display: inline-block; padding: 5px 15px; border-radius: 15px;">RAIKUNSTORE<br>Official</h1>
+            <p style="font-weight: 700; margin-top: 15px; color: #444;">Upgrade Digital Life Kamu dengan Layanan Bot Terbaik.</p>
+        </div>
+        <div class="profile-center">
+            <div class="profile-img-box">
+                <img src="https://files.catbox.moe/au4pk7.jpg" alt="Logo">
+            </div>
+        </div>
+    </header>
+
+    <div class="features-row">
+        <div class="f-card" style="animation-delay: 0s;"><i class="fas fa-bolt"></i><span>ONLINE 24 JAM</span></div>
+        <div class="f-card" style="animation-delay: 0.5s;"><i class="fas fa-shield-alt"></i><span>100% AMANAH</span></div>
+        <div class="f-card" style="animation-delay: 1s;"><i class="fas fa-magic"></i><span>FREE REQUEST</span></div>
+    </div>
+
+    <div class="container" id="pricing">
+        <h2 style="text-align: center; margin-bottom: 40px; font-weight: 800;" data-aos="fade-up">Pricelist Produk</h2>
+        
+        <div class="price-grid">
+            <div class="p-card" data-aos="zoom-in" data-aos-delay="100">
+                <h3>Sewa 1 Bulan</h3>
+                <div class="price">10k</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> All Fitur Group</li>
+                    <li><i class="fas fa-check-circle"></i> Premium User</li>
+                </ul>
+                <button class="btn-buy" onclick="openModal('Sewa 1 Bulan', 10000)">BELI SEKARANG</button>
+            </div>
+
+            <div class="p-card" data-aos="zoom-in" data-aos-delay="200">
+                <h3>Sewa 2 Bulan</h3>
+                <div class="price">20k</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Lebih Hemat</li>
+                    <li><i class="fas fa-check-circle"></i> Premium User</li>
+                </ul>
+                <button class="btn-buy" onclick="openModal('Sewa 2 Bulan', 20000)">BELI SEKARANG</button>
+            </div>
+
+            <div class="p-card featured" data-aos="zoom-in" data-aos-delay="300">
+                <div style="position: absolute; top: 10px; right: 10px; background: var(--green-zea); color: white; padding: 2px 10px; border-radius: 10px; font-size: 10px; font-weight: 800;">TERLARIS</div>
+                <h3 style="color: var(--green-zea);">Sewa Permanen</h3>
+                <div class="price">40k</div>
+                <ul>
+                    <li><i class="fas fa-star" style="color:#ffb703"></i> Paling Laris</li>
+                    <li><i class="fas fa-check-circle"></i> Support Prioritas</li>
+                </ul>
+                <button class="btn-buy" style="background:var(--green-zea)" onclick="openModal('Sewa Permanen', 40000)">BELI SEKARANG</button>
+            </div>
+
+            <div class="p-card" data-aos="zoom-in" data-aos-delay="400">
+                <h3>Premium 1 Bulan</h3>
+                <div class="price">5k</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Unlimited Limit</li>
+                    <li><i class="fas fa-check-circle"></i> Fitur Khusus</li>
+                </ul>
+                <button class="btn-buy" onclick="openModal('Premium 1 Bulan', 5000)">BELI SEKARANG</button>
+            </div>
+
+            <div class="p-card" data-aos="zoom-in" data-aos-delay="500">
+                <h3>Jadibot 15 Hari</h3>
+                <div class="price">15k</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Pakai No Sendiri</li>
+                    <li><i class="fas fa-check-circle"></i> Bebas Rename</li>
+                </ul>
+                <button class="btn-buy" onclick="openModal('Jadibot 15 Hari', 15000)">BELI SEKARANG</button>
+            </div>
+
+            <div class="p-card" data-aos="zoom-in" data-aos-delay="600">
+                <h3>Jadibot 30 Hari</h3>
+                <div class="price">30k</div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Full Support</li>
+                    <li><i class="fas fa-check-circle"></i> Masa Aktif Lama</li>
+                </ul>
+                <button class="btn-buy" onclick="openModal('Jadibot 30 Hari', 30000)">BELI SEKARANG</button>
+            </div>
+        </div>
+
+        <div class="qris-section" id="donasi" data-aos="fade-up">
+            <h2 style="font-weight: 800;">Dukungan Admin 💖</h2>
+            <p style="font-size: 13px; opacity: 0.7;">Silakan scan QRIS untuk pembayaran atau donasi.</p>
+            <img src="https://files.catbox.moe/inmttu.jpg" alt="QRIS" class="qris-img">
+            <p style="font-weight: 700; color: var(--pink-main);">OWNER: 0881-0250-88222</p>
+        </div>
+    </div>
+
+    <div id="checkoutModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 10px;">Konfirmasi Order 🥜</h2>
+            <div style="background: #fff5f6; padding: 15px; border-radius: 20px; text-align: left; margin-bottom: 20px;">
+                <p style="font-size: 14px;">Produk: <b id="m-produk"></b></p>
+                <p style="font-size: 14px;">Total: <b id="m-harga" style="color: var(--pink-main);"></b></p>
+            </div>
+            <button class="btn-buy" onclick="confirmOrder()">LANJUT KE WHATSAPP</button>
+            <p onclick="closeModal()" style="margin-top: 15px; cursor: pointer; font-size: 12px; opacity: 0.5;">Batal</p>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 40px; font-size: 11px; opacity: 0.4;">
+        &copy; 2026 RAIKUNSTORE OFFICIAL | Crafted with Peanut Power 🥜
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: false }); // Animasi scroll aktif (once: false agar bisa berulang)
+
+        const peanutContainer = document.getElementById('peanutContainer');
+        for (let i = 0; i < 15; i++) {
+            let p = document.createElement('div'); p.className = 'peanut'; p.innerText = '🥜';
+            p.style.left = Math.random() * 100 + 'vw'; p.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            peanutContainer.appendChild(p);
+        }
+
+        let currentOrder = {};
+        function openModal(produk, harga) {
+            currentOrder = { produk, harga };
+            document.getElementById('m-produk').innerText = produk;
+            document.getElementById('m-harga').innerText = 'Rp ' + harga.toLocaleString();
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('checkoutModal').style.display = 'none'; }
+        function confirmOrder() {
+            window.location.href = `https://wa.me/62881025088222?text=Halo RaikunStore, saya mau beli *${currentOrder.produk}* seharga *Rp ${currentOrder.harga.toLocaleString()}*`;
+        }
+    </script>
+</body>
+</html>
